@@ -1,5 +1,6 @@
 package localapi.desktop
 
+import std.concurrent.async
 import std.application.applicationDirectory
 import std.core.Exception
 import std.io.TextEncoding
@@ -10,7 +11,6 @@ import ui.Binding
 import ui.Column
 import ui.Text
 import ui.desktop.kit.Switch
-import ui.desktop.kit.runCommand
 import ui.Widget
 import ui.WidgetRole
 
@@ -24,9 +24,13 @@ class StartupToggle implements Widget {
   Void update(Boolean? desired = null) {
     this.busy = true
     this.error = ""
-    runCommand<Boolean>(work: () { configureStartup(desired) },
-      completed: (current) { this.enabled = current this.busy = false },
-      failed: (failure) { this.error = "开机启动设置失败：" + failure.message this.busy = false })
+    async {
+      configureStartup(desired)
+    } then {
+      this.enabled = result this.busy = false
+    } error {
+      this.error = "开机启动设置失败：" + failure.message this.busy = false
+    }
   }
 
   Widget build() {
