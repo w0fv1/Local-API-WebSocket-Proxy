@@ -2,7 +2,7 @@
   {
     "repository": "normlanguage/Norm",
     "directory": "Norm",
-    "revision": "89fec2674a00cc2ec4709e925b82f3b4644a0612"
+    "revision": "e2218364704bd2466cb30eaa9a93459d602261d5"
   },
   {
     "repository": "normlanguage/ui",
@@ -12,12 +12,12 @@
   {
     "repository": "normlanguage/ui.desktop",
     "directory": "ui.desktop",
-    "revision": "2898934df28453436b4414ab322468003a07651b"
+    "revision": "2e982f307f795b537cb7136103ec31817b243936"
   },
   {
     "repository": "normlanguage/ui.desktop.kit",
     "directory": "ui.desktop.kit",
-    "revision": "a1a8da5edfffb397ed20ce839aaf29adaf0f5ed6"
+    "revision": "9177baf3a7ae56e06dda074ccd7d4bc2eb548fa0"
   },
   {
     "repository": "normlanguage/ui.theme",
